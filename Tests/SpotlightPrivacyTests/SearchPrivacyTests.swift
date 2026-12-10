@@ -1,4 +1,5 @@
 import Testing
+
 @testable import SpotlightPrivacy
 
 @Suite struct SearchPrivacyTests {
@@ -53,14 +54,18 @@ import Testing
 
     @Test func addFailsWhenUnrelatedEntriesDisappear() {
         let store = FakeExclusionStore(["/a", "/b"], behavior: .dropOtherEntries)
-        #expect(throws: SpotlightPrivacyError.unrelatedEntriesRemoved(path: "/x", entries: ["/a", "/b"])) {
+        #expect(
+            throws: SpotlightPrivacyError.unrelatedEntriesRemoved(
+                path: "/x", entries: ["/a", "/b"])
+        ) {
             try SearchPrivacy(store: store).add("/x")
         }
     }
 
     @Test func removeFailsWhenUnrelatedEntriesDisappear() {
         let store = FakeExclusionStore(["/a", "/x"], behavior: .dropOtherEntries)
-        #expect(throws: SpotlightPrivacyError.unrelatedEntriesRemoved(path: "/x", entries: ["/a"])) {
+        #expect(throws: SpotlightPrivacyError.unrelatedEntriesRemoved(path: "/x", entries: ["/a"]))
+        {
             try SearchPrivacy(store: store).remove("/x")
         }
     }

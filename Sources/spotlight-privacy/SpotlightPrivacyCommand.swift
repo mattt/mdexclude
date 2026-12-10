@@ -67,7 +67,9 @@ extension SpotlightPrivacyCommand {
             do throws(SpotlightPrivacyError) {
                 let resolved = try PathResolver().resolve(path)
                 let result = try makeSearchPrivacy().remove(resolved)
-                print(result == .changed ? "removed: \(resolved)" : "not in the exclusion list: \(resolved)")
+                print(
+                    result == .changed
+                        ? "removed: \(resolved)" : "not in the exclusion list: \(resolved)")
             } catch {
                 throw reportFailure(error)
             }
