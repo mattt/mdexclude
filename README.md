@@ -132,3 +132,8 @@ xcrun swift test
 
 The tests use an in-memory store and temporary directories.
 They do not read or change the live Search Privacy list.
+
+## License
+
+This project is available under the MIT license.
+See the LICENSE file for more info.
