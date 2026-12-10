@@ -20,7 +20,13 @@ from the command line, so you or your agent can script it.
 
 ## Install
 
-Build from source with Swift 6.0 or later:
+With Homebrew:
+
+```console
+brew install mattt/tap/mdexclude
+```
+
+Or build from source with Swift 6.0 or later:
 
 ```console
 git clone https://github.com/mattt/mdexclude.git
