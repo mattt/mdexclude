@@ -28,7 +28,8 @@ public struct PathResolver: Sendable {
         let absolute = makeAbsolute(expandTilde(rawPath))
 
         var info = stat()
-        let leaf = absolute.count > 1 && absolute.hasSuffix("/")
+        let leaf =
+            absolute.count > 1 && absolute.hasSuffix("/")
             ? String(absolute.reversed().drop(while: { $0 == "/" }).reversed())
             : absolute
         if lstat(leaf, &info) == 0 {

@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import SpotlightPrivacy
 
 /// Swift Testing creates a new instance, and so a new directory, for each test.
@@ -47,7 +48,8 @@ import Testing
 
     @Test func resolvesPrivateTmp() throws {
         let name = "mdexclude-tests-\(UUID().uuidString)"
-        try FileManager.default.createDirectory(atPath: "/tmp/" + name, withIntermediateDirectories: false)
+        try FileManager.default.createDirectory(
+            atPath: "/tmp/" + name, withIntermediateDirectories: false)
         defer { try? FileManager.default.removeItem(atPath: "/tmp/" + name) }
         #expect(try resolver.resolve("/tmp/" + name) == "/private/tmp/" + name)
     }
@@ -55,7 +57,8 @@ import Testing
     @Test func refusesSymlinkedTarget() throws {
         try FileManager.default.createSymbolicLink(
             atPath: root + "/link", withDestinationPath: root + "/home")
-        #expect(throws: SpotlightPrivacyError.invalidPath("refusing symbolic link: \(root)/link/")) {
+        #expect(throws: SpotlightPrivacyError.invalidPath("refusing symbolic link: \(root)/link/"))
+        {
             try resolver.resolve(root + "/link/")
         }
     }

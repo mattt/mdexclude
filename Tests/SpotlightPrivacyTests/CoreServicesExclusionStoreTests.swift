@@ -1,4 +1,5 @@
 import Testing
+
 @testable import SpotlightPrivacy
 
 /// These tests load frameworks but never read or change the live list.
@@ -14,7 +15,8 @@ import Testing
 
     @Test func missingSymbolIsUnsupported() {
         let path = "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
-        #expect(throws: SpotlightPrivacyError.unavailable("_MDCopyExclusionList is not in \(path)")) {
+        #expect(throws: SpotlightPrivacyError.unavailable("_MDCopyExclusionList is not in \(path)"))
+        {
             try CoreServicesExclusionStore(frameworkPath: path)
         }
     }
