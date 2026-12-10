@@ -3,9 +3,9 @@ import Foundation
 import SpotlightPrivacy
 
 @main
-struct SpotlightPrivacyCommand: ParsableCommand {
+struct MDExclude: ParsableCommand {
     static let configuration = CommandConfiguration(
-        commandName: "spotlight-privacy",
+        commandName: "mdexclude",
         abstract: "Manage the folders that Spotlight Search Privacy excludes.",
         discussion: """
             Calls the private CoreServices functions _MDCopyExclusionList and \
@@ -19,7 +19,7 @@ struct SpotlightPrivacyCommand: ParsableCommand {
     )
 }
 
-extension SpotlightPrivacyCommand {
+extension MDExclude {
     struct List: ParsableCommand {
         static let configuration = CommandConfiguration(
             abstract: "Print each excluded path on its own line."
@@ -81,6 +81,6 @@ private func makeSearchPrivacy() throws(SpotlightPrivacyError) -> SearchPrivacy 
 
 /// Prints `error` to standard error and returns the matching exit status.
 private func reportFailure(_ error: SpotlightPrivacyError) -> ExitCode {
-    FileHandle.standardError.write(Data("spotlight-privacy: \(error)\n".utf8))
+    FileHandle.standardError.write(Data("mdexclude: \(error)\n".utf8))
     return ExitCode(error.isUnsupported ? 3 : 1)
 }

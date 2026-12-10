@@ -1,4 +1,4 @@
-# spotlight-privacy
+# mdexclude
 
 A command-line tool that lists, adds, and removes folders
 in the macOS Spotlight Search Privacy list
@@ -20,14 +20,14 @@ or if an unrelated entry disappeared.
 xcrun swift build -c release
 ```
 
-The executable is `.build/release/spotlight-privacy`.
+The executable is `.build/release/mdexclude`.
 
 ## Use
 
 ```sh
-spotlight-privacy list
-spotlight-privacy add ~/Projects/scratch
-spotlight-privacy remove ~/Projects/scratch
+mdexclude list
+mdexclude add ~/Projects/scratch
+mdexclude remove ~/Projects/scratch
 ```
 
 `add` and `remove` take one path to an existing directory.

@@ -9,7 +9,7 @@ import Testing
 
     init() throws {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("spotlight-privacy-tests-\(UUID().uuidString)")
+            .appendingPathComponent("mdexclude-tests-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         // `resolvingSymlinksInPath()` strips `/private`, so use realpath(3).
         let resolved = try #require(realpath(url.path, nil))
@@ -46,7 +46,7 @@ import Testing
     }
 
     @Test func resolvesPrivateTmp() throws {
-        let name = "spotlight-privacy-tests-\(UUID().uuidString)"
+        let name = "mdexclude-tests-\(UUID().uuidString)"
         try FileManager.default.createDirectory(atPath: "/tmp/" + name, withIntermediateDirectories: false)
         defer { try? FileManager.default.removeItem(atPath: "/tmp/" + name) }
         #expect(try resolver.resolve("/tmp/" + name) == "/private/tmp/" + name)
