@@ -15,6 +15,7 @@ struct MDExclude: ParsableCommand {
             Exit status: 0 on success, 1 on failure, 3 if this macOS version \
             does not provide the functions.
             """,
+        version: "0.1.0",
         subcommands: [List.self, Add.self, Remove.self]
     )
 }
