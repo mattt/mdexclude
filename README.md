@@ -1,15 +1,15 @@
 # mdexclude
 
 Coding agents write a lot of files.
-Each session leaves transcripts, logs, and caches
-in a folder such as `~/.claude` or `~/.codex`,
-and each worktree holds another copy of a repository and its dependencies.
+Each worktree holds another copy of a repository and its dependencies,
+and each session leaves transcripts, logs, and caches
+in a folder such as `~/.claude` or `~/.codex`.
 
-Spotlight indexes these files, in hidden folders too.
-On one Mac, it held about 400,000 entries under `~/.paseo`,
-and more than 300,000 of them were in `node_modules` folders.
-You will never search for those files,
-but every file an agent writes is one more for Spotlight to read.
+Spotlight indexes these files, and in a visible folder that work is expensive.
+On a Mac with an M4 Max,
+Spotlight used 134 to 177 seconds of processor time
+when a 34,000-file `node_modules` folder was copied into a visible folder.
+With the folder excluded, it used 7 to 11 seconds.
 
 macOS lets you exclude a folder from Spotlight,
 but only by hand, in System Settings > Spotlight > Search Privacy.
@@ -31,9 +31,27 @@ xcrun swift build -c release
 The executable is `.build/release/mdexclude`.
 Copy it to a folder on your `PATH`.
 
-## Exclude agent folders
+## Exclude the folders where agents work
 
-Each of these agents keeps its data in one folder:
+The largest saving is in a visible folder where agents install dependencies and build,
+such as the folder that holds your repositories:
+
+```console
+mdexclude add ~/Code
+```
+
+The Search Privacy list holds paths, not patterns,
+so one entry can't exclude every `node_modules` folder.
+Exclude the folder that contains them.
+That entry also covers worktrees inside a repository,
+such as the ones that Claude Code creates in `.claude/worktrees/`.
+
+Spotlight, Finder search, and `mdfind` find nothing in an excluded folder,
+so exclude only the folders that you don't search.
+
+## Exclude agent data folders
+
+Each of these agents keeps its data in one hidden folder:
 
 | Agent | Folder | Contents |
 | ----- | ------ | -------- |
@@ -43,6 +61,12 @@ Each of these agents keeps its data in one folder:
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference) | `~/.copilot` | Session history and logs |
 | [opencode](https://opencode.ai/docs/troubleshooting/) | `~/.local/share/opencode` | Database and logs |
 | [Paseo](https://github.com/getpaseo/paseo) | `~/.paseo` | Worktrees and agent records |
+
+Spotlight indexes hidden folders too, but it does much less work there,
+and excluding one saved no processor time in the measurements below.
+What the exclusion removes is the entries.
+On one Mac, Spotlight held about 400,000 entries under `~/.paseo`,
+and more than 300,000 of them were in `node_modules` folders.
 
 Exclude the folder of each agent that you use:
 
@@ -72,18 +96,26 @@ mdexclude add ~/Library/Application\ Support/Claude
 mdexclude add ~/Library/Application\ Support/Codex
 ```
 
-Some worktrees are inside your repositories:
-Claude Code, for example, creates them in `.claude/worktrees/`.
-The Search Privacy list holds paths, not patterns,
-so one entry can't exclude every `node_modules` or `.claude/worktrees` folder.
-To cover them, exclude the folder that holds your repositories:
+## Measurements
 
-```console
-mdexclude add ~/Code
-```
+Each run copied a `node_modules` folder with about 34,000 files (850 MB)
+into a folder in the home folder with `cp -R`.
+The table gives the processor time that the Spotlight processes
+`mds`, `mds_stores`, and `mdworker_shared` used,
+from the start of the copy until 75 seconds after it ended.
 
-Spotlight, Finder search, and `mdfind` find nothing in an excluded folder,
-so exclude only the folders that you don't search.
+| Folder | Indexed | Excluded |
+| ------ | ------- | -------- |
+| Visible, `~/mdexclude-benchmark` | 134 s, 177 s | 11 s, 7 s |
+| Hidden, `~/.mdexclude-benchmark` | 5 s, 5 s, 7 s | 6 s, 6 s, 6 s |
+
+In the visible folder, `mdworker_shared`, which scans the files,
+used 109 and 146 of the indexed seconds.
+Four 8 MB `.jsonl` transcripts that grew for 90 seconds in the hidden folder
+cost no more than an idle Mac, about 1 second a minute, indexed or excluded.
+
+The Mac has an M4 Max and macOS 27.0.1.
+Other Macs and other versions of macOS can give different numbers.
 
 ## Manage the list
 
